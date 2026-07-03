@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reckon — Precision Calculator</title>
+  <meta name="description" content="A precision instrument-inspired calculator web application." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <main class="stage">
+
+    <div class="device" id="device">
+
+      <!-- Header strip: brand + power/theme switch -->
+      <header class="device__header">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__name">RECKON</span>
+          <span class="brand__model">MODEL&nbsp;01</span>
+        </div>
+
+        <button
+          class="switch"
+          id="themeSwitch"
+          type="button"
+          role="switch"
+          aria-checked="false"
+          aria-label="Toggle dark mode"
+        >
+          <span class="switch__label switch__label--day">DAY</span>
+          <span class="switch__track"><span class="switch__knob"></span></span>
+          <span class="switch__label switch__label--night">NIGHT</span>
+        </button>
+      </header>
+
+      <!-- Screen assembly -->
+      <section class="screen" aria-live="polite">
+        <div class="screen__indicator" id="statusLed" aria-hidden="true"></div>
+
+        <button class="screen__history-toggle" id="historyToggle" aria-expanded="false" aria-controls="historyPanel" aria-label="Show calculation history">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M3 3v6h6"/>
+            <path d="M3 9a9 9 0 1 0 2.7-6.4"/>
+            <path d="M12 7v5l3 3"/>
+          </svg>
+        </button>
+
+        <div class="screen__glass">
+          <div class="screen__expression" id="expression">&nbsp;</div>
+          <div class="screen__display" id="display" role="status">0</div>
+        </div>
+
+        <!-- Slide-out history panel -->
+        <div class="history" id="historyPanel">
+          <div class="history__head">
+            <span>LOG</span>
+            <button class="history__clear" id="clearHistory" type="button" aria-label="Clear history">Clear</button>
+          </div>
+          <ol class="history__list" id="historyList">
+            <li class="history__empty">No calculations yet</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Keypad -->
+      <section class="keypad" aria-label="Calculator keypad">
+
+        <button class="key key--func" data-action="clear" aria-label="All clear">AC</button>
+        <button class="key key--func" data-action="delete" aria-label="Delete last digit">DEL</button>
+        <button class="key key--func" data-action="percent" aria-label="Percent">%</button>
+        <button class="key key--op" data-action="operator" data-op="÷" aria-label="Divide">÷</button>
+
+        <button class="key key--num" data-action="number" data-num="7">7</button>
+        <button class="key key--num" data-action="number" data-num="8">8</button>
+        <button class="key key--num" data-action="number" data-num="9">9</button>
+        <button class="key key--op" data-action="operator" data-op="×" aria-label="Multiply">×</button>
+
+        <button class="key key--num" data-action="number" data-num="4">4</button>
+        <button class="key key--num" data-action="number" data-num="5">5</button>
+        <button class="key key--num" data-action="number" data-num="6">6</button>
+        <button class="key key--op" data-action="operator" data-op="−" aria-label="Subtract">−</button>
+
+        <button class="key key--num" data-action="number" data-num="1">1</button>
+        <button class="key key--num" data-action="number" data-num="2">2</button>
+        <button class="key key--num" data-action="number" data-num="3">3</button>
+        <button class="key key--op" data-action="operator" data-op="+" aria-label="Add">+</button>
+
+        <button class="key key--num key--zero" data-action="number" data-num="0">0</button>
+        <button class="key key--num" data-action="decimal" aria-label="Decimal point">.</button>
+        <button class="key key--equals" data-action="equals" aria-label="Calculate result">=</button>
+
+      </section>
+
+      <footer class="device__footer">
+        <button class="copy-btn" id="copyBtn" type="button">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="12" height="12" rx="2"/>
+            <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>
+          </svg>
+          Copy result
+        </button>
+        <span class="device__hint">Keyboard ready · Esc to reset</span>
+      </footer>
+
+    </div>
+
+    <p class="stage__credit">Built by a Senior Frontend Engineer · HTML5 · CSS3 · Vanilla JS</p>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
